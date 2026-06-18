@@ -26,7 +26,19 @@
 {% endcomment %}
 {% load avatar_tags %}
 {% with size=size|default:"md" variant=variant|default:"yellow" %}
-  {% if src %}
+  {% if name|is_collective_author %}
+    <span class="avatar avatar--{{ size }} avatar--{{ variant }} avatar--group"
+          role="img" aria-label="{{ name }}">
+      <svg class="avatar__group-icon" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true">
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+      </svg>
+    </span>
+  {% elif src %}
     <span class="avatar avatar--{{ size }}"{% if name %} role="img" aria-label="{{ name }}"{% else %} aria-hidden="true"{% endif %}>
       <img src="{{ src }}" alt="" class="avatar__img" width="{% if size == 'sm' %}32{% elif size == 'lg' %}44{% elif size == 'xl' %}48{% else %}40{% endif %}" height="{% if size == 'sm' %}32{% elif size == 'lg' %}44{% elif size == 'xl' %}48{% else %}40{% endif %}" loading="lazy" decoding="async">
     </span>

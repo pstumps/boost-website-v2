@@ -131,3 +131,9 @@
   width: var(--avatar-size-xl);
   height: var(--avatar-size-xl);
 }
+
+.avatar--group .avatar__group-icon {
+  width: 60%;
+  height: 60%;
+  color: var(--color-text-on-accent);
+}
