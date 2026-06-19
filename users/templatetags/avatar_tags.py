@@ -4,6 +4,21 @@ from django.template.loader import render_to_string
 
 register = template.Library()
 
+import re
+
+# Known collective-author labels. Anchored at the start, case-insensitive.
+# Add keywords here as you find more (e.g. "the boost community").
+COLLECTIVE_AUTHOR_RE = re.compile(
+    r"^\s*(various|multiple\s+authors|the\s+boost\s+community)\b",
+    re.IGNORECASE,
+)
+
+@register.filter(is_safe=True)
+def is_collective_author(value):
+    """
+    True when a name is a collective label, e.g. "Various Authors".
+    """
+    return bool(isinstance(value, str) and COLLECTIVE_AUTHOR_RE.match(value))
 
 @register.filter(is_safe=True)
 def avatar_initials(value):
